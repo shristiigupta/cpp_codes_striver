@@ -40,6 +40,26 @@ node* removeNthFromLast(node* head, int n){
     return head;
 }
 
+/*Optimal -  TC - O(N)  &&  SC - O(1)*/
+node* removeNthFromLastOptimal(node* head, int n){
+    node* fast = head;
+    node* slow = head;
+    for(int i=0;i<n;i++){
+        fast=fast->next;
+    }
+    if(fast==NULL) return head->next;
+    while(fast->next!=NULL){
+        fast=fast->next;
+        slow=slow->next;
+    }
+    node* delNode = slow->next;
+    slow->next=slow->next->next;
+    free(delNode);
+    return head;
+}
+
+
+
 void print(node* head){
     if(head==NULL){
         cout<<"NULL"<<endl;
@@ -61,7 +81,8 @@ int main(){
     head->next->next->next->next->next = new node(3);
     head->next->next->next->next->next->next = new node(5);
     print(head);
-    node* newHead = removeNthFromLast(head,3);
+    //node* newHead = removeNthFromLast(head,3);
+    node* newHead = removeNthFromLastOptimal(head,3);
     print(newHead);
     return 0;
 }
