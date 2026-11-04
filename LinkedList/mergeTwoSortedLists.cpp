@@ -52,7 +52,7 @@ node* mergeSortedLLOptimal(node* h1, node* h2){
         }
         temp->next=h2;
         swap(h1,h2);
-    } 
+    }
     return res;
 }
 
