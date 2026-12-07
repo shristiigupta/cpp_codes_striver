@@ -13,6 +13,7 @@ struct node{
     }
 };
 
+/*Optimal - TC - O(N)  &&  SC - O(N)*/
 void markParents(node* root, unordered_map<node*, node*> &parent_track, node* target){
     queue<node*> q;
     q.push(root);
