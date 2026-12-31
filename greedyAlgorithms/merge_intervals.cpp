@@ -9,7 +9,7 @@ vector<vector<int>> mergeInt(vector<vector<int>> intervals){
     sort(intervals.begin(), intervals.end());
     vector<int> tempInt = intervals[0];
     for(auto it: intervals){
-        if(it[0]<=tempInt[1]){
+        if(it[0]<=tempInt[1]){  
             tempInt[1]=max(it[1], tempInt[1]);
         }else{
             res.push_back(tempInt);

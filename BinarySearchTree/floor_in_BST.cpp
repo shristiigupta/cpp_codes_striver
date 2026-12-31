@@ -13,6 +13,7 @@ struct node{
     }
 };
 
+/*TC - O(H)  &&  SC - O(1)*/
 int floorInBST(node* root, int key){
     if(root==NULL) return -1;
     int floor = -1;

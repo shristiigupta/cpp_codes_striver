@@ -40,7 +40,7 @@ int main(){
     cout << "Memoization : " << f(n,dp) << endl;
     cout << "Tabulation : ";
     tabulationDP(6); 
-    cout << endl;
+    cout << endl;    
     int ans = optimalFibonacci(6);
     cout << "Optimized : " << ans << endl;
     return 0;
